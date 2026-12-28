@@ -1,0 +1,33 @@
+# Dependencies (frontend and backend)
+node_modules/
+
+# Environment files: keep secrets out, keep the examples
+.env
+.env.*
+!.env.example
+
+# Frontend build output and caches
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+*.tsbuildinfo
+*.local
+
+# Backend uploads and temporary files
+backend/uploads/
+backend/tmp/
+
+# Test coverage
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Editor and operating system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

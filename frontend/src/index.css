@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Jira-style theme: system font, blue accent, cool greys and tight corners. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Ubuntu, sans-serif;
+
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+
+  --color-canvas: #f7f8f9;
+  --color-hover: #f1f2f4;
+  --color-surface: #ffffff;
+  --color-line: #dcdfe4;
+  --color-field: #8590a2;
+  --color-ink: #172b4d;
+  --color-muted: #44546f;
+  --color-brand: #0c66e4;
+  --color-brand-dark: #0055cc;
+  --color-brand-soft: #e9f2ff;
+  --color-danger: #c9372c;
+  --color-danger-soft: #ffeceb;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:bg-hover;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:brightness-90;
+  }
+  .btn-icon {
+    @apply inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-ink disabled:opacity-40;
+  }
+  .field {
+    @apply min-h-10 w-full rounded-lg border border-field bg-surface px-3 py-2 text-base text-ink placeholder:text-muted sm:text-sm;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+}
