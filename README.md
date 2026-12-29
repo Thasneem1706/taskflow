@@ -6,7 +6,7 @@ A task management app with a dashboard, task list, task details and a team direc
 - **Backend:** Node.js, Express, Zod
 - **Database:** MongoDB with Mongoose
 
-Tasks and team members are independent: there is no task assignment yet.
+A task can be assigned to one team member, or left unassigned.
 
 ## 1. Set up MongoDB (Windows)
 
@@ -80,9 +80,15 @@ start the backend again. This also deletes any tasks you created.
 | PATCH | `/api/tasks/:id` | Update the fields you send |
 | DELETE | `/api/tasks/:id` | Delete a task |
 | GET | `/api/team-members` | List team members |
+| POST | `/api/team-members` | Add a team member |
+| PATCH | `/api/team-members/:id` | Update the fields you send |
+| DELETE | `/api/team-members/:id` | Delete a member and unassign their tasks |
 
 `GET /api/tasks` accepts `status`, `priority`, `search`, `overdue=true`,
 `sort` (`newest`, `dueDate`, `priority`), `page` and `limit` (up to 100).
+
+Task ids are simple numbers (`/api/tasks/1`). They are assigned automatically, and the number of a
+deleted task is not used again.
 
 Task fields:
 
@@ -91,6 +97,12 @@ Task fields:
 - `status`: `todo`, `in-progress`, `in-review` or `done`
 - `priority`: `low`, `medium`, `high` or `urgent`
 - `dueDate`: `YYYY-MM-DD` or `null`
+- `assigneeId`: id of an existing team member, or `null` for unassigned
+
+Task responses also include `assignee` (`id`, `name` and `role`, or `null`). It is read-only; send
+`assigneeId` to change it.
+
+Team member fields: `name`, `email` (unique), `role` and `department` are required; `location` is optional.
 
 Errors look like `{ "error": { "message": "...", "details": [{ "field": "...", "message": "..." }] } }`.
 
@@ -109,6 +121,11 @@ frontend/src/
   api/          HTTP client
   hooks/        data loading
 ```
+
+## Tests
+
+With MongoDB running, run `npm test` in `backend`. The tests create a temporary `taskflow_test_…`
+database and delete it afterwards; your own tasks are not touched.
 
 ## Production build
 

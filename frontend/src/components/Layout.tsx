@@ -4,7 +4,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 const NAV = [
   { to: '/', label: 'Dashboard', Icon: LayoutDashboard },
   { to: '/tasks', label: 'Tasks', Icon: ListTodo },
-  { to: '/team', label: 'Team', Icon: Users },
+  { to: '/team', label: 'Team Members', Icon: Users },
 ];
 
 export function Layout() {
@@ -24,12 +24,12 @@ export function Layout() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors md:flex-none md:justify-start md:gap-3 ${
-                  isActive ? 'bg-brand-soft text-brand-dark md:shadow-[inset_3px_0_0_var(--color-brand)]' : 'text-muted hover:bg-hover hover:text-ink'
+                `flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg px-1.5 text-sm whitespace-nowrap font-medium transition-colors md:flex-none md:justify-start md:gap-3 md:px-3 ${
+                  isActive ? 'bg-brand-soft text-brand-dark' : 'text-muted hover:bg-hover hover:text-ink'
                 }`
               }
             >
-              <Icon aria-hidden className="size-4.5 shrink-0" />
+              <Icon aria-hidden className="size-4.5 shrink-0 max-sm:hidden" />
               {label}
             </NavLink>
           ))}

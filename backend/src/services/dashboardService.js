@@ -1,5 +1,6 @@
 import { Task, TASK_PRIORITIES, TASK_STATUSES } from '../models/Task.js';
 import { dayFromToday } from '../utils/dates.js';
+import { WITH_ASSIGNEE } from './taskService.js';
 
 const DUE_SOON_DAYS = 7;
 
@@ -20,8 +21,11 @@ export async function getDashboard() {
       countBy('priority', TASK_PRIORITIES),
       Task.countDocuments({ ...open, dueDate: { $ne: null, $lt: today } }),
       Task.countDocuments({ ...open, dueDate: { $gte: today, $lte: soon } }),
-      Task.find({ ...open, dueDate: { $ne: null, $lte: soon } }).sort({ dueDate: 1, _id: 1 }).limit(5),
-      Task.find().sort({ updatedAt: -1, _id: -1 }).limit(5),
+      Task.find({ ...open, dueDate: { $ne: null, $lte: soon } })
+        .sort({ dueDate: 1, _id: 1 })
+        .limit(5)
+        .populate(WITH_ASSIGNEE),
+      Task.find().sort({ updatedAt: -1, _id: -1 }).limit(5).populate(WITH_ASSIGNEE),
     ]);
 
   const total = Object.values(byStatus).reduce((sum, count) => sum + count, 0);

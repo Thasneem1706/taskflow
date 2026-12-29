@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Task, TaskListResponse } from '../types';
+import { Assignee } from './Assignee';
 import { DueDate, PriorityLabel, StatusBadge } from './Badges';
 
 export function TaskList({
@@ -17,16 +18,17 @@ export function TaskList({
       {tasks.map((task) => (
         <li
           key={task.id}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-canvas lg:grid-cols-[minmax(0,1fr)_6rem_5.5rem_11.5rem_auto]"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 first:rounded-t-xl last:rounded-b-xl hover:bg-canvas xl:grid-cols-[minmax(0,1fr)_6rem_5.5rem_11.5rem_10rem_auto]"
         >
           <Link to={`/tasks/${task.id}`} className="font-medium break-words hover:text-brand hover:underline">
             {task.title}
           </Link>
           {/* One wrapped line on small screens, separate columns on large ones. */}
-          <div className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-4 gap-y-1 lg:contents">
+          <div className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-4 gap-y-1 xl:contents">
             <StatusBadge status={task.status} />
             <PriorityLabel priority={task.priority} />
             <DueDate task={task} />
+            <Assignee assignee={task.assignee} />
           </div>
           <div className="-mr-2 flex">
             <button

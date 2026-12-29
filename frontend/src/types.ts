@@ -5,19 +5,27 @@ export type TaskStatus = (typeof TASK_STATUSES)[number];
 export type TaskPriority = (typeof TASK_PRIORITIES)[number];
 
 export interface Task {
-  id: string;
+  /** 1, 2, 3… */
+  id: number;
   title: string;
   description: string;
   status: TaskStatus;
   priority: TaskPriority;
   /** Calendar day as YYYY-MM-DD */
   dueDate: string | null;
+  /** Null when unassigned */
+  assigneeId: string | null;
+  /** Read-only summary of the assigned member */
+  assignee: Pick<TeamMember, 'id' | 'name' | 'role'> | null;
   isOverdue: boolean;
   createdAt: string;
   updatedAt: string;
 }
 
-export type TaskInput = Pick<Task, 'title' | 'description' | 'status' | 'priority' | 'dueDate'>;
+export type TaskInput = Pick<
+  Task,
+  'title' | 'description' | 'status' | 'priority' | 'dueDate' | 'assigneeId'
+>;
 
 export interface TeamMember {
   id: string;
@@ -26,7 +34,10 @@ export interface TeamMember {
   role: string;
   department: string;
   location: string;
+  createdAt: string;
 }
+
+export type TeamMemberInput = Pick<TeamMember, 'name' | 'email' | 'role' | 'department' | 'location'>;
 
 export interface TaskListResponse {
   data: Task[];

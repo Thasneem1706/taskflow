@@ -14,6 +14,13 @@ export const PRIORITY_LABELS: Record<TaskPriority, string> = {
   urgent: 'Urgent',
 };
 
+export const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
+
 /** Formats a YYYY-MM-DD day without shifting it into another time zone. */
 export function formatDay(day: string) {
   const [year, month, date] = day.split('-').map(Number);

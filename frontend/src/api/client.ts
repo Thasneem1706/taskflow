@@ -1,4 +1,4 @@
-import type { Task, TaskInput } from '../types';
+import type { Task, TaskInput, TeamMember, TeamMemberInput } from '../types';
 
 interface ErrorBody {
   error?: { message?: string; details?: { field: string; message: string }[] };
@@ -52,7 +52,15 @@ export function toApiError(error: unknown): ApiError {
 export const createTask = (input: TaskInput) =>
   request<{ data: Task }>('/tasks', { method: 'POST', body: JSON.stringify(input) });
 
-export const updateTask = (id: string, changes: Partial<TaskInput>) =>
+export const updateTask = (id: number, changes: Partial<TaskInput>) =>
   request<{ data: Task }>(`/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(changes) });
 
-export const deleteTask = (id: string) => request<void>(`/tasks/${id}`, { method: 'DELETE' });
+export const deleteTask = (id: number) => request<void>(`/tasks/${id}`, { method: 'DELETE' });
+
+export const createTeamMember = (input: TeamMemberInput) =>
+  request<{ data: TeamMember }>('/team-members', { method: 'POST', body: JSON.stringify(input) });
+
+export const updateTeamMember = (id: string, changes: Partial<TeamMemberInput>) =>
+  request<{ data: TeamMember }>(`/team-members/${id}`, { method: 'PATCH', body: JSON.stringify(changes) });
+
+export const deleteTeamMember = (id: string) => request<void>(`/team-members/${id}`, { method: 'DELETE' });

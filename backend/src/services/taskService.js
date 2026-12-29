@@ -1,6 +1,11 @@
 import { Task, TASK_PRIORITIES } from '../models/Task.js';
 import { ApiError } from '../utils/ApiError.js';
 import { dayFromToday } from '../utils/dates.js';
+import { nextTaskNumber } from './taskNumberService.js';
+import { teamMemberExists } from './teamMemberService.js';
+
+/** Populate option that adds the assignee summary every task response includes. */
+export const WITH_ASSIGNEE = { path: 'assignee', select: 'name role' };
 
 // _id is the final tie-breaker so pagination stays stable.
 const SORTS = {
@@ -21,6 +26,14 @@ function buildFilter({ status, priority, search, overdue }) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
   return conditions.length > 0 ? { $and: conditions } : {};
+}
+
+async function assertAssigneeExists({ assigneeId }) {
+  if (assigneeId && !(await teamMemberExists(assigneeId))) {
+    throw new ApiError(400, 'Validation failed', [
+      { field: 'assigneeId', message: 'This team member does not exist' },
+    ]);
+  }
 }
 
 export async function listTasks({ sort, page, limit, ...filters }) {
@@ -45,32 +58,35 @@ export async function listTasks({ sort, page, limit, ...filters }) {
   ]);
 
   return {
-    tasks: rows.map((row) => Task.hydrate(row)),
+    tasks: await Task.populate(rows.map((row) => Task.hydrate(row)), WITH_ASSIGNEE),
     pagination: { page: currentPage, limit, total, totalPages },
   };
 }
 
 export async function getTask(id) {
-  const task = await Task.findById(id);
+  const task = await Task.findOne({ number: id }).populate(WITH_ASSIGNEE);
   if (!task) throw new ApiError(404, 'Task not found');
   return task;
 }
 
 export async function createTask(data) {
-  return Task.create(data);
+  await assertAssigneeExists(data);
+  const task = await Task.create({ ...data, number: await nextTaskNumber() });
+  return task.populate(WITH_ASSIGNEE);
 }
 
 export async function updateTask(id, changes) {
-  const task = await Task.findByIdAndUpdate(
-    id,
+  await assertAssigneeExists(changes);
+  const task = await Task.findOneAndUpdate(
+    { number: id },
     { $set: changes },
     { returnDocument: 'after', runValidators: true },
-  );
+  ).populate(WITH_ASSIGNEE);
   if (!task) throw new ApiError(404, 'Task not found');
   return task;
 }
 
 export async function deleteTask(id) {
-  const task = await Task.findByIdAndDelete(id);
+  const task = await Task.findOneAndDelete({ number: id });
   if (!task) throw new ApiError(404, 'Task not found');
 }

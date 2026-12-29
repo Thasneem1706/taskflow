@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import { TASK_PRIORITIES, TASK_STATUSES } from '../models/Task.js';
+import { OBJECT_ID } from './common.js';
+
+const INVALID_ASSIGNEE = 'Assignee must be a valid team member id or null';
 
 const fields = {
   title: z
@@ -14,6 +17,7 @@ const fields = {
   status: z.enum(TASK_STATUSES, `Status must be one of: ${TASK_STATUSES.join(', ')}`),
   priority: z.enum(TASK_PRIORITIES, `Priority must be one of: ${TASK_PRIORITIES.join(', ')}`),
   dueDate: z.iso.date('Due date must be a valid date (YYYY-MM-DD)').nullable(),
+  assigneeId: z.string(INVALID_ASSIGNEE).regex(OBJECT_ID, INVALID_ASSIGNEE).nullable(),
 };
 
 // Omitted optional fields get their defaults from the Mongoose model.
@@ -23,6 +27,7 @@ export const createTaskSchema = z.strictObject({
   status: fields.status.optional(),
   priority: fields.priority.optional(),
   dueDate: fields.dueDate.optional(),
+  assigneeId: fields.assigneeId.optional(),
 });
 
 export const updateTaskSchema = createTaskSchema
@@ -30,7 +35,10 @@ export const updateTaskSchema = createTaskSchema
   .refine((body) => Object.keys(body).length > 0, 'Provide at least one field to update');
 
 export const taskIdSchema = z.object({
-  id: z.string().regex(/^[0-9a-f]{24}$/i, 'Invalid task id'),
+  id: z
+    .string()
+    .regex(/^[1-9]\d{0,8}$/, 'Invalid task id')
+    .transform(Number),
 });
 
 export const listTasksSchema = z.object({

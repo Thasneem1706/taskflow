@@ -2,6 +2,7 @@ import { env } from './config/env.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { app } from './app.js';
 import { seedDatabase } from './seed/index.js';
+import { assignMissingTaskNumbers } from './services/taskNumberService.js';
 
 function listen() {
   return new Promise((resolve, reject) => {
@@ -24,6 +25,7 @@ function explain(error) {
 try {
   await connectDatabase();
   await seedDatabase();
+  await assignMissingTaskNumbers();
   const server = await listen();
   console.log(`API listening on http://${env.HOST}:${env.PORT}/api`);
 

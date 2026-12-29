@@ -1,6 +1,7 @@
 import { CircleCheck, Clock, ListTodo, Plus, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Assignee } from '../components/Assignee';
 import { DueDate, PriorityLabel, StatusBadge } from '../components/Badges';
 import { ErrorPanel, Loading } from '../components/Feedback';
 import { PageHeader } from '../components/PageHeader';
@@ -31,7 +32,7 @@ function StatTile({ label, value, note, to, Icon, iconColor }: StatTileProps) {
     <Link to={to} className="panel block p-4 transition-colors hover:border-brand sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm font-medium text-muted">{label}</p>
-        <span className={`flex size-9 shrink-0 items-center justify-center rounded-md ${iconColor}`}>
+        <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${iconColor}`}>
           <Icon aria-hidden className="size-5" />
         </span>
       </div>
@@ -120,6 +121,7 @@ function TaskPanel({
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <StatusBadge status={task.status} />
                 {detail === 'due' ? <DueDate task={task} /> : <PriorityLabel priority={task.priority} />}
+                <Assignee assignee={task.assignee} />
               </div>
             </li>
           ))}

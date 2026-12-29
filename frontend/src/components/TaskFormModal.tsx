@@ -9,6 +9,7 @@ import {
   type TaskPriority,
   type TaskStatus,
 } from '../types';
+import { AssigneeSelect } from './AssigneeSelect';
 import { InlineError } from './Feedback';
 import { Modal } from './Modal';
 
@@ -19,6 +20,7 @@ function initialValues(task?: Task): TaskInput {
     status: task?.status ?? 'todo',
     priority: task?.priority ?? 'medium',
     dueDate: task?.dueDate ?? null,
+    assigneeId: task?.assigneeId ?? null,
   };
 }
 
@@ -101,6 +103,16 @@ export function TaskFormModal({
             maxLength={2000}
             value={values.description}
             onChange={(event) => set('description', event.target.value)}
+          />,
+        )}
+        {field(
+          'assigneeId',
+          'Assignee',
+          <AssigneeSelect
+            {...control('assigneeId')}
+            value={values.assigneeId}
+            current={task?.assignee ?? null}
+            onChange={(assigneeId) => set('assigneeId', assigneeId)}
           />,
         )}
         <div className="grid gap-4 sm:grid-cols-3">
