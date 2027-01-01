@@ -31,3 +31,10 @@ logs/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Personal notes
+docs/INTERVIEW_NOTES.md
+docs/learn/
+
+# project documentation: kept on this computer, never pushed
+/PROJECT-DOCS.md
